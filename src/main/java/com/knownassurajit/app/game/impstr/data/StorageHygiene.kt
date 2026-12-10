@@ -28,14 +28,23 @@ class StorageHygiene
             maxBytes: Long,
         ) {
             if (!dir.exists()) return
-            val files = dir.walkBottomUp().filter { it.isFile }.toList()
+            val catalogDir = File(context.cacheDir, "catalog")
+            val files =
+                dir.walkBottomUp()
+                    .onEnter { it != catalogDir }
+                    .filter { it.isFile && !it.startsWith(catalogDir) }
+                    .toList()
             val now = System.currentTimeMillis()
             files.forEach { file ->
                 if (now - file.lastModified() > maxAgeMs) {
                     file.delete()
                 }
             }
-            val remaining = dir.walkBottomUp().filter { it.isFile }.toList()
+            val remaining =
+                dir.walkBottomUp()
+                    .onEnter { it != catalogDir }
+                    .filter { it.isFile && !it.startsWith(catalogDir) }
+                    .toList()
             val total = remaining.sumOf { it.length() }
             if (total > maxBytes) {
                 remaining.sortedBy { it.lastModified() }

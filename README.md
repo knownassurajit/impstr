@@ -12,9 +12,9 @@
 
 **A modern, offline-first social deduction game for Android built with Material Design 3**
 
-[![Material Design 3](https://img.shields.io/badge/Material%20Design-3-blue)](https://m3.material.io/)
+[![Material Design 3 Expressive](https://img.shields.io/badge/Material%20Design-3%20Expressive-blue)](https://m3.material.io/)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack-Compose-brightgreen)](https://developer.android.com/jetpack/compose)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-purple)](https://kotlinlang.org/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-purple)](https://kotlinlang.org/)
 [![Version](https://img.shields.io/badge/Version-1.1.0-blue)](#)
 [![Stealth Mode](https://img.shields.io/badge/Gameplay-Stealth%20Update-red)](#)
 
@@ -52,11 +52,11 @@ Through a beautifully crafted Material Design 3 interface, 3 to 10 players share
 | :--- | :--- |
 | 🎭 **Stealth Mode (New)** | Imposters receive a decoy word instead of an explicit "IMPOSTER" label, creating deeper bluffing opportunities. |
 | 🎮 **Pass-and-Play** | Play together in the same room using just one device. Supports 3–10 players. |
-| 🔒 **Fully Offline** | No internet required. Play anywhere without ads or tracking. |
-| 🎨 **Material Design 3 Engine** | Powered by Jetpack Compose with fluid spring physics and dynamic theming. |
-| 📂 **Rich Word Library** | 24+ word categories randomly generated for high replayability. |
+| 🔒 **Offline-First & Weekly Sync** | Play anywhere offline with a rich built-in & cached library; automatically syncs new catalog words once every week via WorkManager when connected to the internet. |
+| 🎨 **Material 3 Expressive** | Powered by Jetpack Compose with `MotionScheme.expressive()`, morphing button shapes, connected toggle buttons, `ContainedLoadingIndicator`, and dynamic theming. |
+| 📂 **Rich Word Library** | 29+ curated word categories and 30 regional word packs for high replayability. |
 | 🛠️ **Unified Design System** | Centralized tokens for consistent spacing, animations, and corner radii. |
-| 🛡️ **Encrypted State** | Data is securely persisted via Android's `EncryptedSharedPreferences`. |
+| 🛡️ **Encrypted State** | Settings and player preferences are encrypted with `AndroidKeyStore` AES-256-GCM (`SecurePreferences`). |
 
 ---
 
@@ -102,8 +102,8 @@ IMPSTR uses a centralized **token-based Material 3** system (`DesignSystem.kt`, 
 - **Type**: Material 3 type scale set in **Poppins** (the only valid bundled TrueType family).
 - **Spacing**: 4dp grid / 8dp rhythm. Compact page margins 16dp, sheets 24dp, 48dp minimum touch targets, 56dp primary CTAs.
 - **Color**: Independent light and dark tonal palettes from a cyan-blue seed, plus a stealth neon scheme. Dynamic color (Material You) on Android 12+.
-- **Shape**: Expressive corners (16/20/28dp) on cards, buttons, and sheets.
-- **Motion**: Emphasized easing and spatial springs on lobby cards, splash, and navigation.
+- **Shape**: Material 3 Expressive corners (16/20/28dp) and morphing pill/connected button shapes on press and selection.
+- **Motion**: `MotionScheme.expressive()` spatial springs on buttons, split rows, vote cards, lobby cards, and result screens.
 
 > [!NOTE]
 > For a deep dive into the UX philosophy, see our [Design Overview](Resources/DESIGN.md).

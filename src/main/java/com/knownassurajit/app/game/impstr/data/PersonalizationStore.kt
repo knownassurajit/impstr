@@ -40,7 +40,7 @@ class PersonalizationStore
         suspend fun setLocationConsent(consent: Boolean) {
             dataStore.edit { prefs ->
                 prefs[Keys.LocationConsent] = consent
-                if (consent) prefs[Keys.PromptDismissed] = true
+                prefs[Keys.PromptDismissed] = true
             }
         }
 

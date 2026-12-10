@@ -17,9 +17,8 @@ import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
 import javax.inject.Inject
 import kotlin.math.max
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKeys
 import androidx.compose.runtime.Stable
+import com.knownassurajit.app.game.impstr.data.SecurePreferences
 
 /**
  * Represents the different phases of the Imposter game.
@@ -127,20 +126,7 @@ class GameViewModel
         private val shufflePlayersUseCase: com.knownassurajit.app.game.impstr.domain.usecase.ShufflePlayersUseCase,
     ) : ViewModel() {
         private val prefs by lazy {
-            try {
-                val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
-
-                EncryptedSharedPreferences.create(
-                    "imposter_prefs_secure",
-                    masterKeyAlias,
-                    context,
-                    EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                    EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-                )
-            } catch (e: Throwable) {
-                // Fallback for mocked context in unit tests
-                context.getSharedPreferences("imposter_prefs", android.content.Context.MODE_PRIVATE)
-            }
+            SecurePreferences.open(context)
         }
 
         private val _uiState = MutableStateFlow(GameState())
@@ -220,12 +206,11 @@ class GameViewModel
         private fun persistConfig() {
             val state = _uiState.value
             val names = state.players.joinToString(";;;") { it.name }
-            prefs.edit().apply {
+            prefs.edit {
                 putString("category", state.category)
                 putInt("imposter_count", state.imposterCount)
                 putBoolean("stealth_mode", state.isStealthMode)
                 putString("player_names", names)
-                apply()
             }
         }
 

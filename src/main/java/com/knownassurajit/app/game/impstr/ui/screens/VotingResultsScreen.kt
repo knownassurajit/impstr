@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.FilledTonalButton
@@ -209,12 +210,12 @@ fun VotingResultsScreen(
                                     viewModel.startNextVotingRound()
                                     onVoteAgain()
                                 },
+                                shapes = ButtonDefaults.shapesFor(Dimens.ButtonHeight),
                                 modifier =
                                     Modifier
                                         .weight(1f)
                                         .height(Dimens.ButtonHeight)
                                         .testTag(ImpstrTestTags.NextRound),
-                                shape = MaterialTheme.shapes.medium,
                             ) {
                                 Text(stringResource(R.string.next_round), fontWeight = FontWeight.Bold)
                             }
@@ -225,12 +226,12 @@ fun VotingResultsScreen(
                                     viewModel.endGame()
                                     onEndGame()
                                 },
+                                shapes = ButtonDefaults.shapesFor(Dimens.ButtonHeight),
                                 modifier =
                                     Modifier
                                         .weight(1f)
                                         .height(Dimens.ButtonHeight)
                                         .testTag(ImpstrTestTags.EndGame),
-                                shape = MaterialTheme.shapes.medium,
                             ) {
                                 Text(stringResource(R.string.end_game), fontWeight = FontWeight.Bold)
                             }
@@ -242,12 +243,12 @@ fun VotingResultsScreen(
                                 viewModel.proceedFromResults()
                                 onEndGame()
                             },
+                            shapes = ButtonDefaults.shapesFor(Dimens.ButtonHeight),
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
                                     .height(Dimens.ButtonHeight)
                                     .testTag(ImpstrTestTags.SeeResults),
-                            shape = MaterialTheme.shapes.medium,
                         ) {
                             Text(stringResource(R.string.see_game_results), fontWeight = FontWeight.Bold)
                         }

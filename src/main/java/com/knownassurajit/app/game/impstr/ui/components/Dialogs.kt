@@ -139,6 +139,7 @@ fun ExitConfirmationDialog(
                     if (showResumeButton) {
                         Button(
                             onClick = onDismiss,
+                            shapes = ButtonDefaults.shapes(),
                             modifier = Modifier.fillMaxWidth(),
                             colors =
                                 ButtonDefaults.buttonColors(
@@ -152,6 +153,7 @@ fun ExitConfirmationDialog(
 
                     FilledTonalButton(
                         onClick = onGoToLobby,
+                        shapes = ButtonDefaults.shapes(),
                         modifier = Modifier.fillMaxWidth(),
                         colors =
                             ButtonDefaults.filledTonalButtonColors(

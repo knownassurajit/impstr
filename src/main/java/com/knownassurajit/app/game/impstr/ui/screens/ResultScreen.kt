@@ -81,11 +81,7 @@ fun ResultScreen(
     var isVisible by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
         targetValue = if (isVisible) 1f else 0.8f,
-        animationSpec =
-            spring(
-                dampingRatio = Spring.DampingRatioMediumBouncy,
-                stiffness = Spring.StiffnessMedium,
-            ),
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
         label = "card_scale",
     )
 

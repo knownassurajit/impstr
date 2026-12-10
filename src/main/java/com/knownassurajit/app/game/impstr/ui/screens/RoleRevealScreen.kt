@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -167,7 +168,7 @@ fun RoleRevealScreen(
 
             val animatedProgress by animateFloatAsState(
                 targetValue = progress,
-                animationSpec = tween(durationMillis = Anim.DurationMedium, easing = Anim.EmphasizedEasing),
+                animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
                 label = "progress",
             )
 
@@ -398,14 +399,14 @@ fun RoleRevealScreen(
                         isFlipped = true
                     }
                 },
+                shapes = ButtonDefaults.shapesFor(Dimens.ButtonHeight),
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .height(Dimens.ButtonHeight)
                         .testTag(ImpstrTestTags.RevealPrimary),
-                shape = MaterialTheme.shapes.medium,
                 colors =
-                    androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
+                    ButtonDefaults.filledTonalButtonColors(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     ),

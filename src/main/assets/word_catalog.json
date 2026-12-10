@@ -10,39 +10,269 @@
     "Castle",
     "Camera",
     "Umbrella",
-    "Trophy"
+    "Trophy",
+    "Backpack",
+    "Campfire",
+    "Waterfall",
+    "Coffee Mug",
+    "Sunglasses",
+    "Popcorn",
+    "Sneakers",
+    "Skateboard",
+    "Balloon",
+    "Lighthouse",
+    "Treehouse",
+    "Snowman",
+    "Penguin",
+    "Dolphin",
+    "Volcano",
+    "Submarine",
+    "Helicopter",
+    "Telescope",
+    "Compass",
+    "Lantern",
+    "Trampoline",
+    "Roller Coaster",
+    "Chocolate",
+    "Pancake",
+    "Fireworks",
+    "Astronaut",
+    "Dinosaur",
+    "Treasure",
+    "Hammock",
+    "Bookstore"
   ],
   "regions": {
     "IN": {
       "label": "India",
       "suggestedCategories": ["Around You", "Food & Drinks", "Sports & Activities", "Movies & TV Shows"],
-      "easyWords": ["Street Food", "Cricket Match", "Monsoon", "Chai Stall"],
+      "easyWords": ["Street Food", "Cricket Match", "Monsoon", "Chai Stall", "Auto Rickshaw", "Biryani", "Samosa", "Diwali"],
       "categories": {
-        "Around You": ["Street Food", "Cricket Match", "Chai Stall", "Monsoon", "Local Train"]
+        "Around You": ["Street Food", "Cricket Match", "Chai Stall", "Monsoon", "Local Train", "Auto Rickshaw", "Masala Dosa", "Vada Pav", "Pani Puri", "Diwali", "Holi", "IPL", "Taj Mahal", "Bollywood", "Filter Coffee"],
+        "Food & Drinks": ["Butter Chicken", "Chole Bhature", "Kulfi", "Rasgulla", "Dhokla", "Pav Bhaji"],
+        "Places & Landmarks": ["India Gate", "Marine Drive", "Hawa Mahal", "Gateway of India"]
       }
     },
     "US": {
       "label": "United States",
       "suggestedCategories": ["Around You", "Sports & Activities", "Movies & TV Shows", "Food & Drinks"],
-      "easyWords": ["Diner", "Road Trip", "Baseball Cap"],
+      "easyWords": ["Diner", "Road Trip", "Baseball Cap", "Drive-Thru", "Tailgate", "Apple Pie"],
       "categories": {
-        "Around You": ["Diner", "Road Trip", "Baseball Cap", "County Fair"]
+        "Around You": ["Diner", "Road Trip", "Baseball Cap", "County Fair", "Drive-Thru", "Tailgate", "Super Bowl", "Yellow Bus", "Broadway", "Thanksgiving", "Grand Canyon"],
+        "Food & Drinks": ["Buffalo Wings", "Clam Chowder", "S'mores", "Root Beer Float"],
+        "Places & Landmarks": ["Times Square", "Golden Gate Bridge", "Yellowstone", "Hollywood Sign"]
       }
     },
     "GB": {
       "label": "United Kingdom",
       "suggestedCategories": ["Around You", "Food & Drinks", "Sports & Activities"],
-      "easyWords": ["Tea Break", "Football Pitch", "High Street"],
+      "easyWords": ["Tea Break", "Football Pitch", "High Street", "Double Decker", "Fish and Chips"],
       "categories": {
-        "Around You": ["Tea Break", "Football Pitch", "High Street"]
+        "Around You": ["Tea Break", "Football Pitch", "High Street", "Double Decker", "Red Phone Box", "Sunday Roast", "Wimbledon", "Cornish Pasty", "London Underground"],
+        "Food & Drinks": ["Yorkshire Pudding", "Crumpet", "Scone"],
+        "Places & Landmarks": ["Big Ben", "Tower Bridge", "Stonehenge", "Edinburgh Castle"]
+      }
+    },
+    "CA": {
+      "label": "Canada",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Sports & Activities", "Nature & Landscapes"],
+      "easyWords": ["Poutine", "Maple Syrup", "Ice Hockey", "Tim Hortons", "Niagara Falls"],
+      "categories": {
+        "Around You": ["Poutine", "Maple Syrup", "Ice Hockey", "Tim Hortons", "Canoe", "Curling", "CN Tower", "Banff"],
+        "Food & Drinks": ["Butter Tart", "Nanaimo Bar"]
+      }
+    },
+    "AU": {
+      "label": "Australia",
+      "suggestedCategories": ["Around You", "Animals", "Sports & Activities", "Food & Drinks"],
+      "easyWords": ["Vegemite", "Barbecue", "Surfboard", "Tim Tam", "Flat White"],
+      "categories": {
+        "Around You": ["Vegemite", "Barbecue", "Tim Tam", "Lamington", "Flat White", "Bondi Beach", "Great Barrier Reef", "Boomerang", "AFL"]
       }
     },
     "JP": {
       "label": "Japan",
-      "suggestedCategories": ["Around You", "Food & Drinks", "Movies & TV Shows"],
-      "easyWords": ["Convenience Store", "Cherry Blossom", "Bullet Train"],
+      "suggestedCategories": ["Around You", "Food & Drinks", "Movies & TV Shows", "Video Games"],
+      "easyWords": ["Convenience Store", "Cherry Blossom", "Bullet Train", "Takoyaki", "Karaoke"],
       "categories": {
-        "Around You": ["Convenience Store", "Cherry Blossom", "Bullet Train"]
+        "Around You": ["Convenience Store", "Cherry Blossom", "Bullet Train", "Takoyaki", "Onigiri", "Shibuya Crossing", "Mount Fuji", "Onsen", "Vending Machine", "Bento"],
+        "Food & Drinks": ["Matcha", "Mochi", "Tempura", "Okonomiyaki"]
+      }
+    },
+    "KR": {
+      "label": "South Korea",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Movies & TV Shows"],
+      "easyWords": ["Korean BBQ", "Kimchi", "Tteokbokki", "K-Pop", "Bingsu"],
+      "categories": {
+        "Around You": ["Korean BBQ", "Kimchi", "Tteokbokki", "Bibimbap", "PC Bang", "Hanbok", "Namsan Tower", "Jeju Island", "Bingsu"]
+      }
+    },
+    "BR": {
+      "label": "Brazil",
+      "suggestedCategories": ["Around You", "Sports & Activities", "Food & Drinks"],
+      "easyWords": ["Carnival", "Samba", "Feijoada", "Copacabana", "Brigadeiro"],
+      "categories": {
+        "Around You": ["Carnival", "Samba", "Feijoada", "Brigadeiro", "Churrasco", "Copacabana", "Christ the Redeemer", "Iguazu Falls"]
+      }
+    },
+    "MX": {
+      "label": "Mexico",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Sports & Activities"],
+      "easyWords": ["Tacos", "Guacamole", "Mariachi", "Churros", "Tamales"],
+      "categories": {
+        "Around You": ["Mariachi", "Chichen Itza", "Day of the Dead", "Tamales", "Elote", "Cenote", "Lucha Libre", "Horchata"]
+      }
+    },
+    "DE": {
+      "label": "Germany",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Sports & Activities"],
+      "easyWords": ["Pretzel", "Oktoberfest", "Bratwurst", "Christmas Market", "Autobahn"],
+      "categories": {
+        "Around You": ["Oktoberfest", "Pretzel", "Bratwurst", "Currywurst", "Christmas Market", "Brandenburg Gate", "Neuschwanstein", "Black Forest"]
+      }
+    },
+    "FR": {
+      "label": "France",
+      "suggestedCategories": ["Around You", "Food & Drinks", "World Cities"],
+      "easyWords": ["Croissant", "Baguette", "Eiffel Tower", "Macaron", "Crepe"],
+      "categories": {
+        "Around You": ["Eiffel Tower", "Louvre", "Tour de France", "Macaron", "Crepe", "Mont Saint-Michel", "Ratatouille"]
+      }
+    },
+    "ES": {
+      "label": "Spain",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Sports & Activities"],
+      "easyWords": ["Paella", "Tapas", "Flamenco", "Churros", "Siesta"],
+      "categories": {
+        "Around You": ["Paella", "Tapas", "Flamenco", "Sagrada Familia", "Gazpacho", "Siesta", "Ibiza"]
+      }
+    },
+    "IT": {
+      "label": "Italy",
+      "suggestedCategories": ["Around You", "Food & Drinks", "World Cities"],
+      "easyWords": ["Gelato", "Espresso", "Colosseum", "Gondola", "Tiramisu"],
+      "categories": {
+        "Around You": ["Colosseum", "Gondola", "Vespa", "Leaning Tower", "Gelato", "Tiramisu", "Amalfi Coast"]
+      }
+    },
+    "AE": {
+      "label": "Gulf",
+      "suggestedCategories": ["Around You", "World Cities", "Food & Drinks"],
+      "easyWords": ["Burj Khalifa", "Shawarma", "Arabic Coffee", "Desert Safari", "Souk"],
+      "categories": {
+        "Around You": ["Burj Khalifa", "Dubai Mall", "Palm Jumeirah", "Desert Safari", "Falcon", "Souk", "Dhow", "Shawarma", "Dates"]
+      }
+    },
+    "NG": {
+      "label": "Nigeria",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Movies & TV Shows"],
+      "easyWords": ["Jollof Rice", "Afrobeats", "Suya", "Nollywood", "Puff Puff"],
+      "categories": {
+        "Around You": ["Jollof Rice", "Afrobeats", "Suya", "Nollywood", "Ankara", "Talking Drum", "Puff Puff", "Danfo"]
+      }
+    },
+    "PH": {
+      "label": "Philippines",
+      "suggestedCategories": ["Around You", "Food & Drinks"],
+      "easyWords": ["Adobo", "Halo-Halo", "Jeepney", "Lumpia", "Karaoke"],
+      "categories": {
+        "Around You": ["Adobo", "Halo-Halo", "Jeepney", "Lumpia", "Sinigang", "Boracay", "Palawan"]
+      }
+    },
+    "ID": {
+      "label": "Indonesia",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Nature & Landscapes"],
+      "easyWords": ["Nasi Goreng", "Satay", "Batik", "Bali", "Rendang"],
+      "categories": {
+        "Around You": ["Nasi Goreng", "Satay", "Rendang", "Batik", "Komodo", "Borobudur", "Gamelan"]
+      }
+    },
+    "TR": {
+      "label": "Turkey",
+      "suggestedCategories": ["Around You", "Food & Drinks", "World Cities"],
+      "easyWords": ["Baklava", "Turkish Tea", "Simit", "Grand Bazaar", "Cappadocia"],
+      "categories": {
+        "Around You": ["Baklava", "Simit", "Grand Bazaar", "Bosphorus", "Cappadocia", "Lokum", "Turkish Coffee"]
+      }
+    },
+    "SG": {
+      "label": "Singapore",
+      "suggestedCategories": ["Around You", "Food & Drinks", "World Cities"],
+      "easyWords": ["Hawker Centre", "Laksa", "Chili Crab", "Marina Bay", "Merlion"],
+      "categories": {
+        "Around You": ["Hawker Centre", "Laksa", "Chili Crab", "Chicken Rice", "Kaya Toast", "Marina Bay", "Merlion", "Sentosa"]
+      }
+    },
+    "ZA": {
+      "label": "South Africa",
+      "suggestedCategories": ["Around You", "Animals", "Sports & Activities"],
+      "easyWords": ["Safari", "Braai", "Table Mountain", "Biltong", "Rugby"],
+      "categories": {
+        "Around You": ["Braai", "Biltong", "Table Mountain", "Kruger", "Springbok", "Bunny Chow", "Garden Route"]
+      }
+    },
+    "EG": {
+      "label": "Egypt",
+      "suggestedCategories": ["Around You", "World Cities", "Nature & Landscapes"],
+      "easyWords": ["Pyramid", "Sphinx", "Nile", "Koshari", "Felucca"],
+      "categories": {
+        "Around You": ["Pyramid", "Sphinx", "Nile", "Koshari", "Felucca", "Luxor", "Red Sea"]
+      }
+    },
+    "NL": {
+      "label": "Netherlands",
+      "suggestedCategories": ["Around You", "Food & Drinks", "World Cities"],
+      "easyWords": ["Windmill", "Tulip", "Stroopwafel", "Canal", "Bicycle"],
+      "categories": {
+        "Around You": ["Windmill", "Tulip", "Stroopwafel", "Canal", "Clogs", "Bitterballen"]
+      }
+    },
+    "SE": {
+      "label": "Sweden",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Nature & Landscapes"],
+      "easyWords": ["Fika", "Meatballs", "Cinnamon Bun", "Northern Lights", "Moose"],
+      "categories": {
+        "Around You": ["Fika", "Meatballs", "Cinnamon Bun", "IKEA", "Northern Lights", "Archipelago"]
+      }
+    },
+    "PL": {
+      "label": "Poland",
+      "suggestedCategories": ["Around You", "Food & Drinks"],
+      "easyWords": ["Pierogi", "Warsaw", "Krakow", "Paczki", "Baltic Sea"],
+      "categories": {
+        "Around You": ["Pierogi", "Paczki", "Vistula", "Krakow", "Baltic Sea"]
+      }
+    },
+    "TH": {
+      "label": "Thailand",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Places & Landmarks"],
+      "easyWords": ["Pad Thai", "Tuk Tuk", "Mango Sticky Rice", "Floating Market", "Night Market"],
+      "categories": {
+        "Around You": ["Pad Thai", "Tuk Tuk", "Mango Sticky Rice", "Tom Yum", "Floating Market", "Night Market", "Phuket"]
+      }
+    },
+    "VN": {
+      "label": "Vietnam",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Places & Landmarks"],
+      "easyWords": ["Pho", "Banh Mi", "Egg Coffee", "Ha Long Bay", "Spring Rolls"],
+      "categories": {
+        "Around You": ["Pho", "Banh Mi", "Egg Coffee", "Ha Long Bay", "Mekong Delta", "Hanoi"]
+      }
+    },
+    "AR": {
+      "label": "Argentina",
+      "suggestedCategories": ["Around You", "Sports & Activities", "Food & Drinks"],
+      "easyWords": ["Tango", "Asado", "Empanada", "Mate", "Dulce de Leche"],
+      "categories": {
+        "Around You": ["Tango", "Asado", "Empanada", "Mate", "Dulce de Leche", "Patagonia"]
+      }
+    },
+    "CO": {
+      "label": "Colombia",
+      "suggestedCategories": ["Around You", "Food & Drinks", "Nature & Landscapes"],
+      "easyWords": ["Arepa", "Coffee", "Salsa", "Cartagena", "Empanada"],
+      "categories": {
+        "Around You": ["Arepa", "Coffee", "Cartagena", "Medellin", "Emerald", "Andes"]
       }
     }
   }

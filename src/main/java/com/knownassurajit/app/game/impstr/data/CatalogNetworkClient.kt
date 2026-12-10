@@ -78,7 +78,8 @@ class CatalogNetworkClient
                 var total = 0
                 while (true) {
                     val read = input.read(buffer)
-                    if (read <= 0) break
+                    if (read == -1) break
+                    if (read == 0) continue
                     total += read
                     if (total > CatalogValidator.MaxBytes) return null
                     output.write(buffer, 0, read)

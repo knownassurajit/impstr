@@ -8,6 +8,9 @@ package com.knownassurajit.app.game.impstr.data
  * actually talk about.
  */
 object RegionalWordPacks {
+    internal val allPacksForValidation: List<RegionPack>
+        get() = packList
+
     fun overlayFor(countryCode: String?): WordOverlay {
         val code = countryCode?.uppercase()?.take(2).orEmpty()
         if (code.isBlank()) return WordOverlay.Empty
@@ -30,10 +33,11 @@ object RegionalWordPacks {
             "SA", "QA", "KW", "BH", "OM" -> packs["AE"]
             "GH", "KE" -> packs["NG"]
             "MY" -> packs["SG"]
+            "CL", "PE" -> packs["AR"]
             else -> null
         }
 
-    private val packs: Map<String, RegionPack> =
+    private val packList: List<RegionPack> =
         listOf(
             RegionPack(
                 codes = setOf("IN"),
@@ -46,14 +50,16 @@ object RegionalWordPacks {
                         "Masala Dosa", "Pav Bhaji", "Kulfi", "Filter Coffee", "Thali", "Sambar",
                         "Mango", "Cricket", "IPL", "Auto Rickshaw", "Diwali", "Holi", "Rangoli",
                         "Taj Mahal", "Mumbai", "Delhi", "Bengaluru", "Kolkata", "Chennai",
-                        "Hyderabad", "Goa", "Jaipur", "Bollywood", "Kohli", "Dhoni", "Peacock",
-                        "Lotus", "Kurta", "Sari", "Autorickshaw", "Train", "Monsoon",
+                        "Hyderabad", "Goa", "Jaipur", "Bollywood", "Virat Kohli", "MS Dhoni",
+                        "Peacock", "Lotus", "Kurta", "Sari", "Local Train", "Monsoon", "Rasgulla",
+                        "Kaju Katli", "Chole Bhature", "Dhokla", "Poha", "Bhel Puri",
                     ),
                 extras =
                     mapOf(
-                        "Food & Drinks" to listOf("Biryani", "Samosa", "Dosa", "Chai", "Gulab Jamun", "Naan"),
-                        "Sports & Activities" to listOf("Cricket", "Kabaddi", "Hockey"),
-                        "World Cities" to listOf("Mumbai", "Delhi", "Bengaluru", "Kolkata", "Chennai"),
+                        "Food & Drinks" to listOf("Biryani", "Samosa", "Dosa", "Chai", "Gulab Jamun", "Naan", "Pani Puri", "Butter Chicken"),
+                        "Sports & Activities" to listOf("Cricket", "Kabaddi", "Badminton", "Field Hockey"),
+                        "World Cities" to listOf("Mumbai", "Delhi", "Bengaluru", "Kolkata", "Chennai", "Jaipur"),
+                        "Places & Landmarks" to listOf("Taj Mahal", "Marine Drive", "India Gate", "Hawa Mahal"),
                     ),
             ),
             RegionPack(
@@ -64,7 +70,13 @@ object RegionalWordPacks {
                     listOf(
                         "Biryani", "Nihari", "Chapli Kebab", "Chai", "Lassi", "Jalebi",
                         "Cricket", "Lahore", "Karachi", "Islamabad", "Hunza", "Truck Art",
-                        "Shalwar Kameez", "Eid", "Hockey", "Mango",
+                        "Shalwar Kameez", "Eid", "Hockey", "Mango", "Halwa Puri", "Sajji",
+                        "Badshahi Mosque", "K2",
+                    ),
+                extras =
+                    mapOf(
+                        "Food & Drinks" to listOf("Nihari", "Chapli Kebab", "Halwa Puri", "Biryani"),
+                        "Sports & Activities" to listOf("Cricket", "Field Hockey", "Squash"),
                     ),
             ),
             RegionPack(
@@ -74,7 +86,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Hilsa", "Biryani", "Rasgulla", "Chai", "Rickshaw", "Dhaka",
-                        "Sundarbans", "Cricket", "Eid", "Monsoon", "Lungis", "Tea Garden",
+                        "Sundarbans", "Cricket", "Eid", "Monsoon", "Tea Garden", "Fuchka",
+                        "Kacchi Biryani", "Pitha", "Cox's Bazar", "Padma River",
                     ),
             ),
             RegionPack(
@@ -88,11 +101,13 @@ object RegionalWordPacks {
                         "Thanksgiving", "Fourth of July", "Yellow Bus", "Diner", "New York",
                         "Los Angeles", "Chicago", "Miami", "Las Vegas", "Grand Canyon",
                         "Statue of Liberty", "Cheerleading", "Prom", "Pickup Truck",
+                        "Tailgate", "Drive-Thru", "Root Beer Float", "Mac and Cheese", "Road Trip",
                     ),
                 extras =
                     mapOf(
-                        "Sports & Activities" to listOf("Baseball", "American Football", "Basketball"),
-                        "Food & Drinks" to listOf("Burger", "BBQ", "Apple Pie", "Hot Dog"),
+                        "Sports & Activities" to listOf("Baseball", "American Football", "Basketball", "Ice Hockey"),
+                        "Food & Drinks" to listOf("Burger", "BBQ", "Apple Pie", "Hot Dog", "Clam Chowder", "S'mores"),
+                        "Places & Landmarks" to listOf("Grand Canyon", "Times Square", "Golden Gate Bridge", "Yellowstone"),
                     ),
             ),
             RegionPack(
@@ -105,6 +120,12 @@ object RegionalWordPacks {
                         "Football", "Premier League", "Cricket", "Wimbledon", "London",
                         "Edinburgh", "Double Decker", "Red Phone Box", "Big Ben",
                         "Sunday Roast", "Pub", "Queue", "Umbrella", "Rain",
+                        "Yorkshire Pudding", "Cornish Pasty", "Tube", "Tower Bridge", "Stonehenge",
+                    ),
+                extras =
+                    mapOf(
+                        "Food & Drinks" to listOf("Fish and Chips", "Sunday Roast", "Scone", "Crumpet"),
+                        "Places & Landmarks" to listOf("Big Ben", "Tower Bridge", "Stonehenge", "Buckingham Palace"),
                     ),
             ),
             RegionPack(
@@ -115,7 +136,13 @@ object RegionalWordPacks {
                     listOf(
                         "Maple Syrup", "Poutine", "Hockey", "Tim Hortons", "Moose",
                         "Beaver", "Toronto", "Vancouver", "Montreal", "Niagara Falls",
-                        "Canoe", "Snow", "Ice Hockey", "Mountie",
+                        "Canoe", "Snow", "Ice Hockey", "Banff", "Nanaimo Bar",
+                        "Butter Tart", "Curling", "CN Tower",
+                    ),
+                extras =
+                    mapOf(
+                        "Food & Drinks" to listOf("Poutine", "Maple Syrup", "Butter Tart"),
+                        "Places & Landmarks" to listOf("Niagara Falls", "CN Tower", "Banff"),
                     ),
             ),
             RegionPack(
@@ -127,6 +154,12 @@ object RegionalWordPacks {
                         "Kangaroo", "Koala", "Vegemite", "Barbecue", "Surfboard",
                         "Sydney", "Melbourne", "Great Barrier Reef", "Boomerang",
                         "Cricket", "AFL", "Ute", "Tim Tam", "Lamington",
+                        "Flat White", "Meat Pie", "Bondi Beach", "Platypus", "Wombat",
+                    ),
+                extras =
+                    mapOf(
+                        "Food & Drinks" to listOf("Vegemite", "Tim Tam", "Lamington", "Meat Pie"),
+                        "Places & Landmarks" to listOf("Opera House", "Great Barrier Reef", "Bondi Beach"),
                     ),
             ),
             RegionPack(
@@ -138,7 +171,13 @@ object RegionalWordPacks {
                         "Sushi", "Ramen", "Onigiri", "Matcha", "Tempura", "Tokyo",
                         "Kyoto", "Mount Fuji", "Shinkansen", "Cherry Blossom",
                         "Anime", "Karaoke", "Nintendo", "Bullet Train", "Torii",
-                        "Origami", "Kimono", "Onsen",
+                        "Origami", "Kimono", "Onsen", "Takoyaki", "Bento",
+                        "Vending Machine", "Shibuya", "Ghibli", "Mochi",
+                    ),
+                extras =
+                    mapOf(
+                        "Food & Drinks" to listOf("Sushi", "Ramen", "Takoyaki", "Matcha", "Mochi"),
+                        "Places & Landmarks" to listOf("Mount Fuji", "Tokyo Tower", "Shibuya Crossing"),
                     ),
             ),
             RegionPack(
@@ -148,8 +187,9 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Kimchi", "K-Pop", "Seoul", "Bibimbap", "Korean BBQ",
-                        "Hanbok", "BTS", "Palaces", "Subway", "Ramyeon",
-                        "Tteokbokki", "PC Bang", "K-Drama",
+                        "Hanbok", "BTS", "Gyeongbokgung", "Subway", "Ramyeon",
+                        "Tteokbokki", "PC Bang", "K-Drama", "Bingsu", "Bulgogi",
+                        "Karaoke", "Jeju Island", "Namsan Tower",
                     ),
             ),
             RegionPack(
@@ -160,7 +200,7 @@ object RegionalWordPacks {
                     listOf(
                         "Football", "Carnival", "Samba", "Rio", "Amazon", "Copacabana",
                         "Feijoada", "Açaí", "Christ the Redeemer", "Pelé", "Beach",
-                        "Caipirinha", "Churrasco",
+                        "Caipirinha", "Churrasco", "Brigadeiro", "Pão de Queijo", "Iguazu Falls",
                     ),
             ),
             RegionPack(
@@ -171,7 +211,8 @@ object RegionalWordPacks {
                     listOf(
                         "Tacos", "Guacamole", "Mariachi", "Piñata", "Mexico City",
                         "Chichen Itza", "Football", "Churros", "Salsa", "Sombrero",
-                        "Day of the Dead", "Tamales", "Quesadilla",
+                        "Day of the Dead", "Tamales", "Quesadilla", "Elote", "Cenote",
+                        "Lucha Libre", "Horchata",
                     ),
             ),
             RegionPack(
@@ -182,7 +223,8 @@ object RegionalWordPacks {
                     listOf(
                         "Football", "Berlin", "Oktoberfest", "Pretzel", "Bratwurst",
                         "Autobahn", "Castle", "Black Forest", "Christmas Market",
-                        "Beethoven", "Neuschwanstein", "Currywurst",
+                        "Beethoven", "Neuschwanstein", "Currywurst", "Schnitzel",
+                        "Brandenburg Gate", "Munich", "Apfelstrudel",
                     ),
             ),
             RegionPack(
@@ -193,7 +235,7 @@ object RegionalWordPacks {
                     listOf(
                         "Baguette", "Croissant", "Eiffel Tower", "Paris", "Cheese",
                         "Louvre", "Tour de France", "Macaron", "Perfume", "Cannes",
-                        "Provence", "Crepe",
+                        "Provence", "Crepe", "Ratatouille", "Mont Saint-Michel", "Cafe",
                     ),
             ),
             RegionPack(
@@ -204,6 +246,7 @@ object RegionalWordPacks {
                     listOf(
                         "Paella", "Tapas", "Flamenco", "Madrid", "Barcelona",
                         "Football", "Siesta", "Churros", "Gaudi", "Ibiza",
+                        "Sagrada Familia", "Gazpacho", "Tortilla", "Seville",
                     ),
             ),
             RegionPack(
@@ -214,6 +257,7 @@ object RegionalWordPacks {
                     listOf(
                         "Pizza", "Pasta", "Rome", "Venice", "Gelato", "Colosseum",
                         "Ferrari", "Espresso", "Gondola", "Leaning Tower", "Opera",
+                        "Tiramisu", "Vespa", "Amalfi Coast", "Florence",
                     ),
             ),
             RegionPack(
@@ -223,8 +267,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Dubai", "Burj Khalifa", "Dates", "Desert", "Falcon",
-                        "Mosque", "Souk", "Camel", "Arabic Coffee", "Mall",
-                        "Fountain", "Dhow",
+                        "Mosque", "Souk", "Camel", "Arabic Coffee", "Dubai Mall",
+                        "Fountain", "Dhow", "Shawarma", "Palm Jumeirah", "Dune Bashing",
                     ),
             ),
             RegionPack(
@@ -234,7 +278,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Jollof Rice", "Lagos", "Afrobeats", "Football", "Nollywood",
-                        "Ankara", "Suya", "Abuja", "Drum",
+                        "Ankara", "Suya", "Abuja", "Talking Drum", "Puff Puff",
+                        "Plantain", "Danfo",
                     ),
             ),
             RegionPack(
@@ -244,7 +289,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Adobo", "Jeepney", "Manila", "Halo-Halo", "Basketball",
-                        "Karaoke", "Mango", "Tricycle", "Fiesta",
+                        "Karaoke", "Mango", "Tricycle", "Fiesta", "Lumpia",
+                        "Sinigang", "Boracay", "Palawan",
                     ),
             ),
             RegionPack(
@@ -254,7 +300,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Nasi Goreng", "Bali", "Jakarta", "Komodo", "Batik",
-                        "Satay", "Volcano", "Tempeh", "Becak",
+                        "Satay", "Volcano", "Tempeh", "Becak", "Rendang",
+                        "Borobudur", "Gamelan",
                     ),
             ),
             RegionPack(
@@ -263,8 +310,9 @@ object RegionalWordPacks {
                 suggested = listOf("Around You", "Food & Drinks", "World Cities"),
                 localWords =
                     listOf(
-                        "Istanbul", "Kebab", "Baklava", "Tea", "Bazaar",
-                        "Hot Air Balloon", "Simit", "Bosphorus", "Lokum",
+                        "Istanbul", "Kebab", "Baklava", "Turkish Tea", "Grand Bazaar",
+                        "Hot Air Balloon", "Simit", "Bosphorus", "Lokum", "Cappadocia",
+                        "Turkish Coffee", "Lahmacun",
                     ),
             ),
             RegionPack(
@@ -274,7 +322,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Chili Crab", "Laksa", "Hawker Centre", "Marina Bay",
-                        "Merlion", "MRT", "Hainanese Chicken", "Orchid",
+                        "Merlion", "MRT", "Chicken Rice", "Orchid", "Kaya Toast",
+                        "Gardens by the Bay", "Sentosa", "Satay",
                     ),
             ),
             RegionPack(
@@ -285,6 +334,7 @@ object RegionalWordPacks {
                     listOf(
                         "Safari", "Braai", "Rugby", "Cape Town", "Lion",
                         "Table Mountain", "Biltong", "Springbok", "Kruger",
+                        "Penguin", "Bunny Chow", "Garden Route",
                     ),
             ),
             RegionPack(
@@ -294,7 +344,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Pyramid", "Sphinx", "Cairo", "Nile", "Pharaoh",
-                        "Camel", "Desert", "Felucca",
+                        "Camel", "Desert", "Felucca", "Koshari", "Luxor",
+                        "Falafel", "Red Sea",
                     ),
             ),
             RegionPack(
@@ -304,7 +355,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Windmill", "Tulip", "Bicycle", "Amsterdam", "Cheese",
-                        "Canal", "Stroopwafel", "Clogs",
+                        "Canal", "Stroopwafel", "Clogs", "Bitterballen", "Rotterdam",
+                        "Utrecht", "Rijksmuseum",
                     ),
             ),
             RegionPack(
@@ -314,7 +366,8 @@ object RegionalWordPacks {
                 localWords =
                     listOf(
                         "Meatballs", "IKEA", "Northern Lights", "Fika",
-                        "Stockholm", "Moose", "Cinnamon Bun",
+                        "Stockholm", "Moose", "Cinnamon Bun", "Archipelago", "Sauna",
+                        "Gothenburg", "Reindeer", "Nobel Prize",
                     ),
             ),
             RegionPack(
@@ -323,15 +376,62 @@ object RegionalWordPacks {
                 suggested = listOf("Around You", "Food & Drinks"),
                 localWords =
                     listOf(
-                        "Pierogi", "Warsaw", "Bagel", "Castle", "Forest",
-                        "Dumpling", "Vistula",
+                        "Pierogi", "Warsaw", "Krakow", "Castle", "Forest",
+                        "Dumpling", "Vistula", "Paczki", "Baltic Sea", "Gdansk",
+                        "Borscht", "Tatra Mountains",
                     ),
             ),
-        ).flatMap { pack -> pack.codes.map { it to pack } }
-            .toMap()
+            RegionPack(
+                codes = setOf("TH"),
+                label = "Thailand",
+                suggested = listOf("Around You", "Food & Drinks", "Places & Landmarks"),
+                localWords =
+                    listOf(
+                        "Pad Thai", "Bangkok", "Tuk Tuk", "Mango Sticky Rice",
+                        "Tom Yum", "Floating Market", "Phuket", "Elephant",
+                        "Thai Iced Tea", "Chiang Mai", "Night Market", "Orchid",
+                    ),
+            ),
+            RegionPack(
+                codes = setOf("VN"),
+                label = "Vietnam",
+                suggested = listOf("Around You", "Food & Drinks", "Places & Landmarks"),
+                localWords =
+                    listOf(
+                        "Pho", "Banh Mi", "Hanoi", "Ha Long Bay", "Egg Coffee",
+                        "Motorbike", "Lantern", "Spring Rolls", "Ho Chi Minh City",
+                        "Mekong Delta", "Hoi An", "Lotus",
+                    ),
+            ),
+            RegionPack(
+                codes = setOf("AR"),
+                label = "Argentina",
+                suggested = listOf("Around You", "Sports & Activities", "Food & Drinks"),
+                localWords =
+                    listOf(
+                        "Tango", "Asado", "Empanada", "Mate", "Buenos Aires",
+                        "Lionel Messi", "Patagonia", "Dulce de Leche", "Football",
+                        "Iguazu Falls", "Andes", "Choripan",
+                    ),
+            ),
+            RegionPack(
+                codes = setOf("CO"),
+                label = "Colombia",
+                suggested = listOf("Around You", "Food & Drinks", "Nature & Landscapes"),
+                localWords =
+                    listOf(
+                        "Coffee", "Arepa", "Bogota", "Medellin", "Cartagena",
+                        "Salsa", "Emerald", "Empanada", "Andes", "Carnival",
+                        "Toucan", "Ajiaco",
+                    ),
+            ),
+        )
+
+    private val packs: Map<String, RegionPack> =
+        packList.flatMap { pack -> pack.codes.map { it to pack } }.toMap()
 }
 
-private data class RegionPack(
+data class RegionPack(
     val codes: Set<String>,
     val label: String,
     val suggested: List<String>,

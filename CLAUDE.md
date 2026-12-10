@@ -3,7 +3,7 @@
 ## IMPSTR
 
 Offline-first Android social deduction game.  
-Stack: Kotlin 2.0.21 · Compose · MD3 · Hilt · MVVM/UDF  
+Stack: Kotlin 2.4.21 · Compose · MD3 Expressive · Hilt · WorkManager · MVVM/UDF  
 Pkg: `com.knownassurajit.impstr_game.app` · MinSDK 31 · TargetSDK 36
 
 ---
@@ -157,13 +157,13 @@ Annotations:
 
 ## Persistence
 
-- `EncryptedSharedPreferences`
-- AES256-GCM only
+- `SecurePreferences` (AndroidKeyStore AES-256-GCM) + DataStore Preferences
+- AES256-GCM only for encrypted preferences; never reintroduce deprecated `androidx.security:security-crypto`
 - Never store secrets in plaintext
 - Persist:
   - settings
   - session-safe state
-  - user prefs
+  - user prefs & catalog sync timestamps
 
 ---
 

@@ -1,28 +1,29 @@
 [versions]
-agp               = "9.4.0"
-kotlin            = "2.3.21"
-ksp               = "2.3.12"
-coreKtx           = "1.16.0"
-lifecycleRuntime  = "2.9.0"
-activityCompose   = "1.10.1"
-composeBom        = "2025.05.01"
-material3         = "1.4.0"
-navigationCompose = "2.9.0"
-hilt              = "2.60.1"
+agp               = "9.5.3"
+kotlin            = "2.4.21"
+ksp               = "2.3.15"
+coreKtx           = "1.18.0"
+lifecycleRuntime  = "2.10.0"
+activityCompose   = "1.13.0"
+composeBom        = "2026.06.01"
+material3         = "1.5.0-alpha18"
+navigationCompose = "2.9.8"
+hilt              = "2.61"
 hiltNavCompose    = "1.3.0"
+hiltWork          = "1.3.0"
+workRuntime       = "2.12.0"
 room              = "2.8.4"
-datastore         = "1.1.4"
-coroutines        = "1.10.2"
+datastore         = "1.3.0"
+coroutines        = "1.11.0"
 junit             = "4.13.2"
 junitExt          = "1.3.0"
 espresso          = "3.7.0"
 testCore          = "1.7.0"
 testRunner        = "1.7.0"
-mockito           = "5.21.0"
-mockitoKotlin     = "6.3.0"
+mockito           = "5.25.0"
+mockitoKotlin     = "6.4.0"
 reorderable       = "3.1.0"
-robolectric       = "4.15.1"
-securityCrypto    = "1.0.0"
+robolectric       = "4.18.1"
 
 [libraries]
 androidx-core-ktx                    = { group = "androidx.core",             name = "core-ktx",                      version.ref = "coreKtx" }
@@ -43,6 +44,10 @@ androidx-navigation-compose          = { group = "androidx.navigation",         
 hilt-android                         = { group = "com.google.dagger",           name = "hilt-android",                   version.ref = "hilt" }
 hilt-android-compiler                = { group = "com.google.dagger",           name = "hilt-android-compiler",          version.ref = "hilt" }
 androidx-hilt-navigation-compose     = { group = "androidx.hilt",              name = "hilt-navigation-compose",        version.ref = "hiltNavCompose" }
+androidx-hilt-work                   = { group = "androidx.hilt",              name = "hilt-work",                      version.ref = "hiltWork" }
+androidx-hilt-compiler               = { group = "androidx.hilt",              name = "hilt-compiler",                  version.ref = "hiltWork" }
+androidx-work-runtime-ktx            = { group = "androidx.work",              name = "work-runtime-ktx",               version.ref = "workRuntime" }
+androidx-work-testing                = { group = "androidx.work",              name = "work-testing",                   version.ref = "workRuntime" }
 androidx-room-runtime                = { group = "androidx.room",               name = "room-runtime",                   version.ref = "room" }
 androidx-room-ktx                    = { group = "androidx.room",               name = "room-ktx",                       version.ref = "room" }
 androidx-room-compiler               = { group = "androidx.room",               name = "room-compiler",                  version.ref = "room" }
@@ -58,7 +63,6 @@ mockito-core                         = { group = "org.mockito",                 
 mockito-kotlin                       = { group = "org.mockito.kotlin",          name = "mockito-kotlin",                 version.ref = "mockitoKotlin" }
 kotlin-coroutines-test               = { group = "org.jetbrains.kotlinx",       name = "kotlinx-coroutines-test",        version.ref = "coroutines" }
 reorderable                          = { group = "sh.calvin.reorderable", name = "reorderable",             version.ref = "reorderable" }
-androidx-security-crypto             = { group = "androidx.security",           name = "security-crypto",                version.ref = "securityCrypto" }
 robolectric                          = { group = "org.robolectric",             name = "robolectric",                    version.ref = "robolectric" }
 
 [plugins]

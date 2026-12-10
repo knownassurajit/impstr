@@ -2,6 +2,7 @@ package com.knownassurajit.app.game.impstr.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -91,6 +92,23 @@ class CatalogValidatorTest {
         assertEquals(null, CatalogValidator.sanitizeWord(""))
         assertEquals("Butter Chicken", CatalogValidator.sanitizeWord("  Butter Chicken  "))
     }
+
+    @Test
+    fun builtinWordLibraryIsCleanAndEnriched() {
+        assertTrue(WordRepository.builtinCategories.size >= 29)
+        WordRepository.builtinCategories.forEach { (category, words) ->
+            assertNotNull("Category $category invalid", CatalogValidator.sanitizeWord(category))
+            assertTrue("Category $category should have >= 20 words", words.size >= 20)
+            assertEquals("Category $category has duplicate words", words.size, words.distinct().size)
+            words.forEach { word ->
+                assertEquals(
+                    "Builtin word '$word' in '$category' must pass CatalogValidator",
+                    word,
+                    CatalogValidator.sanitizeWord(word),
+                )
+            }
+        }
+    }
 }
 
 class RegionalWordPacksTest {
@@ -100,6 +118,28 @@ class RegionalWordPacksTest {
         assertEquals("India", overlay.regionLabel)
         assertTrue(overlay.suggestedCategories.contains("Around You"))
         assertTrue(overlay.extraCategories["Around You"]!!.contains("Biryani"))
+    }
+
+    @Test
+    fun allRegionalPacksValidateCleanly() {
+        assertTrue(RegionalWordPacks.allPacksForValidation.size >= 30)
+        RegionalWordPacks.allPacksForValidation.forEach { pack ->
+            assertNotNull(CatalogValidator.sanitizeWord(pack.label))
+            assertTrue("Pack ${pack.label} should have >= 12 local words", pack.localWords.size >= 12)
+            pack.localWords.forEach { word ->
+                assertEquals(
+                    "Regional word '$word' in '${pack.label}' must sanitize cleanly",
+                    word,
+                    CatalogValidator.sanitizeWord(word),
+                )
+            }
+            pack.extras.forEach { (cat, words) ->
+                assertNotNull(CatalogValidator.sanitizeWord(cat))
+                words.forEach { word ->
+                    assertEquals(word, CatalogValidator.sanitizeWord(word))
+                }
+            }
+        }
     }
 
     @Test

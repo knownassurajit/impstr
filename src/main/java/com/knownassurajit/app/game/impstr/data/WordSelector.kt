@@ -11,6 +11,10 @@ object WordSelector {
         setOf(
             "Animals",
             "Food & Drinks",
+            "Everyday Objects",
+            "Places & Landmarks",
+            "Clothing & Fashion",
+            "Video Games",
             "Sports & Activities",
             "Movies & TV Shows",
             "Famous Characters",

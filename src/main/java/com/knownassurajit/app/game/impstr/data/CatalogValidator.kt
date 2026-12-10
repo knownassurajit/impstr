@@ -19,7 +19,7 @@ object CatalogValidator {
         json: String,
         regionCode: String?,
     ): WordOverlay {
-        require(json.length <= MaxBytes) { "catalog too large" }
+        require(json.toByteArray(Charsets.UTF_8).size <= MaxBytes) { "catalog too large" }
         val root = JSONObject(json)
         val version = root.optInt("version", 0)
         requireSupportedVersion(version)

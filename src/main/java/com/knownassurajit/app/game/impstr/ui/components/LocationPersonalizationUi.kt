@@ -10,22 +10,26 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -39,12 +43,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
 import com.knownassurajit.app.game.impstr.R
 import com.knownassurajit.app.game.impstr.data.CatalogStatus
 import com.knownassurajit.app.game.impstr.data.PersonalizationState
 import com.knownassurajit.app.game.impstr.ui.theme.Dimens
 import com.knownassurajit.app.game.impstr.ui.theme.Motion
 import com.knownassurajit.app.game.impstr.ui.viewmodel.PersonalizationViewModel
+import java.text.DateFormat
+import java.util.Date
 
 @Composable
 fun LocationAssistChip(
@@ -160,6 +167,7 @@ private fun LocationPromptSheet(
             Spacer(Modifier.height(Dimens.SpacingXl))
             FilledTonalButton(
                 onClick = onAllow,
+                shapes = ButtonDefaults.shapesFor(Dimens.ButtonHeight),
                 modifier =
                     Modifier
                         .fillMaxWidth()
@@ -170,6 +178,7 @@ private fun LocationPromptSheet(
             Spacer(Modifier.height(Dimens.SpacingSm))
             OutlinedButton(
                 onClick = onSkip,
+                shapes = ButtonDefaults.shapesFor(Dimens.TouchTargetMin),
                 modifier =
                     Modifier
                         .fillMaxWidth()
@@ -190,6 +199,14 @@ private fun LocationDetailsSheet(
     onRefresh: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val syncSummary =
+        remember(state.lastSyncAt, state.catalogStatus) {
+            if (state.lastSyncAt > 0L) {
+                DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(state.lastSyncAt))
+            } else {
+                null
+            }
+        }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -221,17 +238,56 @@ private fun LocationDetailsSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier.padding(Dimens.CardPaddingTight),
+                    verticalArrangement = Arrangement.spacedBy(Dimens.SpacingXs),
+                ) {
+                    Text(
+                        text = stringResource(R.string.catalog_auto_update_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    val statusText =
+                        when {
+                            state.catalogStatus == CatalogStatus.Offline ->
+                                stringResource(R.string.catalog_status_offline)
+                            state.catalogStatus == CatalogStatus.Failed ->
+                                stringResource(R.string.catalog_status_failed)
+                            syncSummary != null ->
+                                stringResource(R.string.catalog_last_synced, syncSummary)
+                            else ->
+                                stringResource(R.string.catalog_last_synced_never)
+                        }
+                    Text(
+                        text = statusText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
             if (state.catalogStatus == CatalogStatus.Updating) {
-                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                Text(
-                    stringResource(R.string.catalog_updating),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.SpacingMd),
+                ) {
+                    ContainedLoadingIndicator(modifier = Modifier.size(36.dp))
+                    Text(
+                        stringResource(R.string.catalog_updating),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
             if (!state.locationConsent) {
                 FilledTonalButton(
                     onClick = onEnableLocation,
+                    shapes = ButtonDefaults.shapesFor(Dimens.ButtonHeight),
                     modifier = Modifier.fillMaxWidth().height(Dimens.ButtonHeight),
                 ) {
                     Text(stringResource(R.string.location_prompt_allow), fontWeight = FontWeight.Bold)
@@ -239,6 +295,7 @@ private fun LocationDetailsSheet(
             }
             OutlinedButton(
                 onClick = onRefresh,
+                shapes = ButtonDefaults.shapesFor(Dimens.TouchTargetMin),
                 modifier = Modifier.fillMaxWidth().height(Dimens.TouchTargetMin),
             ) {
                 Icon(Icons.Rounded.Refresh, contentDescription = null)

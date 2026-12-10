@@ -4,12 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- **Expanded Word Library**: Added 4 new familiar categories (`Everyday Objects`, `Places & Landmarks`, `Clothing & Fashion`, `Video Games`) for 29 built-in categories total, enriched all existing categories, expanded `RegionalWordPacks` to 30 regional packs (adding `TH`, `VN`, `AR`, `CO` plus `CL`/`PE` grouping), and updated both `catalog/words.json` and `src/main/assets/word_catalog.json` to 40 `globalEasyWords` and 28 localized regions.
+- **Weekly Automatic Catalog Sync**: Integrated `WorkManager` (`CatalogSyncWorker`, `CatalogSyncScheduler`, `HiltWorkerFactory`) with `NetworkType.CONNECTED` on a 7-day periodic schedule plus a foreground `ConnectivityManager.NetworkCallback` listener when weekly sync is due, backed by 30-day offline cache retention in `CatalogCache` and weekly sync status in `LocationDetailsSheet`.
+
 ### Changed
+- **Material 3 Expressive Refinement**: Enabled `MotionScheme.expressive()` in `IMPSTRTheme`, upgraded primary/tonal/outlined buttons to `ButtonDefaults.shapesFor(...)`, replaced the Normal/Stealth `Switch` with a connected `ToggleButton` pair (`ButtonGroupDefaults`), upgraded `SplitButton`, `ImposterCard`, `VoteCard`, `ResultScreen`, and `DiscussionScreen` with expressive spatial springs and morphing corners, and replaced `LinearProgressIndicator` with `ContainedLoadingIndicator` during catalog updates.
+- **Dependencies & Security Migration**: Upgraded Gradle/AGP (`9.5.3`), Kotlin (`2.4.21`), KSP (`2.3.15`), Compose BOM (`2026.06.01`), Material 3 (`1.5.0-alpha18`), Hilt (`2.61`), WorkManager (`2.12.0`), DataStore (`1.3.0`), Coroutines (`1.11.0`), and test libraries; replaced deprecated `androidx.security:security-crypto` (`EncryptedSharedPreferences`) with `SecurePreferences` using `AndroidKeyStore` AES-256-GCM.
 - Release `applicationId` is `com.knownassurajit.impstr_game.app`, matching the Play Console draft.
 - Merges to `master` build a signed AAB and upload it to the Play internal track when `PLAY_CONSOLE_JSON` is set. Release names stay `impstr`.
 - Release `compileSdk` and `targetSdk` are 36. Base version is 1.1.0.1 (`versionCode` 1010001) plus the CI build offset, above the last shared 1.1.0.0 bundle.
 - `androidx.hilt:hilt-navigation-compose` stays on 1.3.0. 1.4.0 requires compileSdk 37.
-- Gradle wrapper is 9.6.0, the minimum AGP 9.4 can configure. Release builds use AGP's built-in Kotlin, Hilt 2.60.1, KSP 2.3.12, and Kotlin 2.3.21.
 - Master `stable-release` runs `testDebugUnitTest`. This project does not register `testReleaseUnitTest`.
 
 ## [2.2.0] - 2026-03-27

@@ -5,11 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.knownassurajit.app.game.impstr.ui.theme.Dimens
-import java.util.Locale
 
 @Composable
 fun TimerDisplay(
@@ -20,7 +19,8 @@ fun TimerDisplay(
 ) {
     val minutes = seconds / 60
     val remainingSeconds = seconds % 60
-    val timeString = String.format(Locale.getDefault(), "%02d:%02d", minutes, remainingSeconds)
+    val locale = LocalLocale.current.platformLocale
+    val timeString = String.format(locale, "%02d:%02d", minutes, remainingSeconds)
 
     Text(
         text = timeString,

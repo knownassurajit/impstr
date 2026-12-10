@@ -159,33 +159,41 @@ private fun HomeScreenContent(
                 ImpstrLogo(onClick = { isHelpVisible = true })
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.SpacingSm),
+                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
                 ) {
-                    Text(
-                        text = stringResource(if (uiState.isStealthMode) R.string.mode_stealth else R.string.mode_normal),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (uiState.isStealthMode) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Switch(
+                    val modePadding = PaddingValues(horizontal = Dimens.CardPaddingTight, vertical = Dimens.SpacingXs)
+                    ToggleButton(
+                        checked = !uiState.isStealthMode,
+                        onCheckedChange = { checked -> if (checked) viewModel.setStealthMode(false) },
+                        shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
+                        colors = ToggleButtonDefaults.tonalToggleButtonColors(),
+                        contentPadding = modePadding,
+                        modifier = Modifier.heightIn(min = Dimens.TouchTargetMin),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.mode_normal),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
+                    ToggleButton(
                         checked = uiState.isStealthMode,
-                        onCheckedChange = { viewModel.setStealthMode(it) },
-                        thumbContent = {
-                            Icon(
-                                imageVector = if (uiState.isStealthMode) Icons.Rounded.Check else Icons.Rounded.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(SwitchDefaults.IconSize),
-                            )
-                        },
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = MaterialTheme.colorScheme.primary,
-                            checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
-                            checkedIconColor = MaterialTheme.colorScheme.onPrimary,
-                            uncheckedThumbColor = MaterialTheme.colorScheme.outline,
-                            uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                            uncheckedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                    )
+                        onCheckedChange = { checked -> if (checked) viewModel.setStealthMode(true) },
+                        shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
+                        colors = ToggleButtonDefaults.tonalToggleButtonColors(),
+                        contentPadding = modePadding,
+                        modifier = Modifier.heightIn(min = Dimens.TouchTargetMin),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.mode_stealth),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
                 }
             }
 
@@ -500,6 +508,7 @@ fun PlayerConfigBottomSheet(
                         onDismiss()
                     }
                 },
+                shapes = ButtonDefaults.shapesFor(Dimens.TouchTargetMin),
                 modifier =
                     Modifier
                         .fillMaxWidth()
@@ -702,6 +711,7 @@ fun RenamePlayerBottomSheet(
                             onDismiss()
                         }
                     },
+                    shapes = ButtonDefaults.shapesFor(Dimens.TouchTargetMin),
                     modifier =
                         Modifier
                             .weight(1f)
@@ -717,6 +727,7 @@ fun RenamePlayerBottomSheet(
                             onConfirm(name)
                         }
                     },
+                    shapes = ButtonDefaults.shapesFor(Dimens.TouchTargetMin),
                     modifier =
                         Modifier
                             .weight(1f)
@@ -746,7 +757,7 @@ fun InfoCard(
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
         targetValue = if (pressed) 0.97f else 1f,
-        animationSpec = Motion.SpatialSpring,
+        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "infoCardPress",
     )
     ElevatedCard(

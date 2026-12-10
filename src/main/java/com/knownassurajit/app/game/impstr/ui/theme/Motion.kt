@@ -16,15 +16,25 @@ object Motion {
     val EmphasizedAccelerateEasing = CubicBezierEasing(0.3f, 0.0f, 0.8f, 0.15f)
     val StandardEasing = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)
 
+    // Expressive spatial spring with slight overshoot for shape & scale morphs
     val SpatialSpring =
         spring<Float>(
-            dampingRatio = 0.82f,
-            stiffness = 380f,
+            dampingRatio = 0.72f,
+            stiffness = 400f,
         )
+
+    // Expressive fast spatial spring for responsive tactile micro-interactions
+    val FastSpatialSpring =
+        spring<Float>(
+            dampingRatio = 0.75f,
+            stiffness = 650f,
+        )
+
+    // No-bounce spring for color, alpha, and non-spatial effects
     val EffectsSpring =
         spring<Float>(
             dampingRatio = Spring.DampingRatioNoBouncy,
-            stiffness = 800f,
+            stiffness = 1000f,
         )
 
     fun <T> emphasizedTween(duration: Int = DurationMedium) =

@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -29,9 +30,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.knownassurajit.app.game.impstr.R
 import com.knownassurajit.app.game.impstr.ui.ImpstrTestTags
-import com.knownassurajit.app.game.impstr.ui.components.ImposterCard
 import com.knownassurajit.app.game.impstr.ui.components.KeepScreenOn
 import com.knownassurajit.app.game.impstr.ui.theme.*
 import com.knownassurajit.app.game.impstr.ui.viewmodel.GamePhase
@@ -186,12 +187,12 @@ fun VotingScreen(
                                 onVoteConfirmed()
                             }
                         },
+                        shapes = ButtonDefaults.shapesFor(Dimens.ButtonHeight),
                         modifier =
                             Modifier
                                 .weight(1f)
                                 .height(Dimens.ButtonHeight)
                                 .testTag(ImpstrTestTags.SkipVote),
-                        shape = MaterialTheme.shapes.medium,
                         border = androidx.compose.foundation.BorderStroke(Dimens.BorderWidth, MaterialTheme.colorScheme.outline),
                     ) {
                         Text(stringResource(R.string.skip_vote), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -208,13 +209,13 @@ fun VotingScreen(
                                 }
                             }
                         },
+                        shapes = ButtonDefaults.shapesFor(Dimens.ButtonHeight),
                         enabled = selectedPlayerIds.isNotEmpty(),
                         modifier =
                             Modifier
                                 .weight(1f)
                                 .height(Dimens.ButtonHeight)
                                 .testTag(ImpstrTestTags.SubmitVote),
-                        shape = MaterialTheme.shapes.medium,
                     ) {
                         Text(stringResource(R.string.submit_vote), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
@@ -256,16 +257,49 @@ fun VoteCard(
         label = "cardBorder",
     )
 
-    ImposterCard(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(Dimens.VoteCardHeight),
-        isOutlined = !isSelected && !isEliminated, // Outlined only if active and not selected
-        containerColor = containerColor,
-        borderColor = borderColor,
-        onClick = if (isEnabled) onClick else null,
-    ) {
+    val cardCorner by animateDpAsState(
+        targetValue = if (isSelected) 28.dp else 20.dp,
+        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "voteCardCorner",
+    )
+
+    val shape = RoundedCornerShape(cardCorner)
+
+    if (!isSelected && !isEliminated) {
+        OutlinedCard(
+            onClick = onClick,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(Dimens.VoteCardHeight),
+            shape = shape,
+            colors = CardDefaults.outlinedCardColors(containerColor = containerColor),
+            border = androidx.compose.foundation.BorderStroke(Dimens.BorderWidth, borderColor),
+        ) {
+            VoteCardContent(player = player, isSelected = isSelected, isEliminated = isEliminated)
+        }
+    } else {
+        Card(
+            onClick = { if (isEnabled) onClick() },
+            enabled = isEnabled,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(Dimens.VoteCardHeight),
+            shape = shape,
+            colors = CardDefaults.cardColors(containerColor = containerColor),
+        ) {
+            VoteCardContent(player = player, isSelected = isSelected, isEliminated = isEliminated)
+        }
+    }
+}
+
+@Composable
+private fun VoteCardContent(
+    player: Player,
+    isSelected: Boolean,
+    isEliminated: Boolean,
+) {
         Box(
             modifier =
                 Modifier
@@ -343,5 +377,4 @@ fun VoteCard(
                 )
             }
         }
-    }
 }

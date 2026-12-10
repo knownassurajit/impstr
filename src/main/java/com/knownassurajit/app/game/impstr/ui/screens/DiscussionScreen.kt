@@ -1,6 +1,11 @@
 package com.knownassurajit.app.game.impstr.ui.screens
 
-import androidx.activity.compose.BackHandler
+import android.provider.Settings
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,23 +23,25 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.knownassurajit.app.game.impstr.R
 import com.knownassurajit.app.game.impstr.ui.ImpstrTestTags
 import com.knownassurajit.app.game.impstr.ui.components.ImpstrPrimaryButton
 import com.knownassurajit.app.game.impstr.ui.components.KeepScreenOn
 import com.knownassurajit.app.game.impstr.ui.theme.Dimens
-import com.knownassurajit.app.game.impstr.ui.theme.Anim
+import com.knownassurajit.app.game.impstr.ui.theme.Motion
 
 @Composable
 fun DiscussionScreen(
@@ -43,10 +50,16 @@ fun DiscussionScreen(
     onGameEnd: () -> Unit,
 ) {
     val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
+    val context = LocalContext.current
+    val animationsEnabled =
+        remember {
+            Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f,
+            ) != 0f
+        }
 
-    // Auto-navigate removed in favor of direct click
-
-    // Keep screen on during Discussion
     KeepScreenOn()
 
     var showExitDialog by remember { mutableStateOf(false) }
@@ -66,6 +79,24 @@ fun DiscussionScreen(
         )
     }
 
+    val ringScale =
+        if (animationsEnabled) {
+            val infiniteTransition = rememberInfiniteTransition(label = "timerPulse")
+            val animatedScale by infiniteTransition.animateFloat(
+                initialValue = 0.96f,
+                targetValue = 1.03f,
+                animationSpec =
+                    infiniteRepeatable(
+                        animation = tween(durationMillis = 1800, easing = Motion.EmphasizedEasing),
+                        repeatMode = RepeatMode.Reverse,
+                    ),
+                label = "ringScale",
+            )
+            animatedScale
+        } else {
+            1f
+        }
+
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background,
@@ -77,7 +108,6 @@ fun DiscussionScreen(
                     .padding(Dimens.ScreenHorizontal),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // Header
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -100,12 +130,19 @@ fun DiscussionScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Timer Circle
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(Dimens.TimerCircleOuter),
             ) {
-                // Timer Display Card
+                Surface(
+                    modifier =
+                        Modifier
+                            .size(Dimens.TimerCircleOuter)
+                            .scale(ringScale),
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f),
+                ) {}
+
                 ElevatedCard(
                     modifier = Modifier.size(Dimens.TimerCircleInner),
                     shape = CircleShape,
@@ -141,7 +178,6 @@ fun DiscussionScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Proceed Button
             ImpstrPrimaryButton(
                 text = stringResource(R.string.proceed_to_voting),
                 onClick = {
