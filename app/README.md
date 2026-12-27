@@ -1,27 +1,5 @@
-# 🎮 Impstr App Module (`impstr/app`)
+# Legacy App Source (`impstr/app`)
 
-The `app` module contains the interactive Jetpack Compose game logic, sound synthesis engine, and UI screens for Impstr.
+This directory contains an older copy of the application source and is not a Gradle module in the current build. `settings.gradle.kts` configures the Android application at the repository root; its active source is under `src/main/java/com/knownassurajit/app/game/impstr/`.
 
----
-
-## 🏗️ Architecture & Component Layout
-
-```text
-app/
-├── src/main/
-│   ├── java/com/knownassurajit/impstr_game/
-│   │   ├── MainActivity.kt        # Compose game host activity
-│   │   ├── app/ui/
-│   │   │   ├── components/        # Game logo, custom UI controls
-│   │   │   └── screens/           # HomeScreen, GameScreen
-│   └── res/                       # Game sound effects & drawables
-└── build.gradle.kts               # Module dependencies
-```
-
----
-
-## ⚙️ Verification
-
-```bash
-./gradlew :app:testDebugUnitTest
-```
+Use the root [`README.md`](../README.md) and the root Gradle tasks for current build and architecture information. Do not treat this directory's source tree as the active implementation.

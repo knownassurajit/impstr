@@ -18,18 +18,18 @@ IMPSTR aims to bridge the gap between "Analog Party Games" and "Expressive Digit
 To avoid "visual drift," the app uses a centralized **Design Token** architecture defined in `ui/theme/DesignSystem.kt`.
 
 ### 2.1 Spacing & Layout (`Dimens`)
-- **Screen Padding**: Standardized to `24.dp` for all primary screens (`ScreenHorizontal`).
+- **Screen Padding**: Primary screens use `16.dp` horizontal and vertical margins (`ScreenHorizontal` / `ScreenVertical`); sheets use `24.dp` (`SheetPadding`).
 - **Button Heights**: Standardized to `56.dp` for primary actions to ensure accessibility and consistent tap targets.
 - **Timer Visuals**: Defined proportions for `TimerCircleOuter` (280dp) and `TimerCircleInner` (240dp).
 
 ### 2.2 Shape Language (`Corners`)
 - **Bottom Bars**: Using `RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)` to create a grounded, physical presence for navigation and primary actions.
 - **Badges**: Unified rounding for status labels (e.g., "ELIMINATED", "STEALTH").
-- **Buttons/Cards**: Standardized on MD3 `shapes.medium` (16dp).
+- **Buttons/Cards**: The shared Material 3 shape scale uses a 16dp medium shape; selected components use explicit expressive shapes.
 
 ### 2.3 Motion & Animation (`Anim`)
 - **Duration**: Standardized at `200ms` for immediate feedback.
-- **Easing**: Custom `FastOutSlowInEasing` for natural momentum.
+- **Easing**: Shared motion tokens use Material 3 Expressive cubic-bezier easing and spatial/effects springs.
 
 ### 2.4 Semantic Color System (`GameColors`)
 We prioritize **Semantic Naming** over hex codes to allow for easy theme iterations:

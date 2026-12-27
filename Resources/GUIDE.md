@@ -40,7 +40,8 @@ IMPSTR is a **local multiplayer social deduction game** for Android. Key feature
 
 - 🎮 **Pass-and-play**: Single device shared among players.
 - 🎭 **Stealth Mode (v1.1.0)**: Advanced logic where imposters receive decoy words.
-- 🔒 **Offline-first**: No internet required.
+- 🔒 **Offline-first**: Bundled and cached word catalogs support offline play; online access is used for optional public catalog updates.
+- 🌍 **Regional categories**: Optional approximate-location personalization, with device locale as a fallback.
 - 🎨 **Modern UI**: Built with Jetpack Compose & Material 3.
 - 🏗️ **Clean Architecture**: MVVM pattern with Hilt DI.
 
@@ -62,21 +63,17 @@ The app features a complete **Material Design 3** implementation with a centrali
 
 ```
 IMPSTR/
-├── app/
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/com/knownassurajit/impstr_game/app/
-│   │       │   ├── ui/
-│   │       │   │   ├── theme/
-│   │       │   │   │   ├── DesignSystem.kt     # DESIGN TOKENS
-│   │       │   │   │   ├── Theme.kt            # MD3 Theme
-│   │       │   │   ├── screens/                # Compose screens
-│   │       │   │   └── viewmodel/              # Game logic
-│   │       │   └── domain/                     # Use Cases
-│   └── build.gradle.kts                        # App configuration
-├── Resources/                                  # Documentation & Assets
-└── README.md                                   # Root documentation
+├── build.gradle.kts                            # Root Android application module
+├── src/main/java/com/knownassurajit/app/game/impstr/
+│   ├── data/                                   # Catalog, personalization, and storage
+│   ├── domain/usecase/                         # Game setup use cases
+│   └── ui/                                     # Compose screens, state, and theme
+├── src/test/java/com/knownassurajit/app/game/impstr/
+├── src/androidTest/java/com/knownassurajit/app/game/impstr/
+└── Resources/                                  # Documentation & assets
 ```
+
+The Android application is built from the repository root; `settings.gradle.kts` does not include the older `app/` directory as a Gradle module.
 
 ---
 
@@ -91,7 +88,7 @@ IMPSTR/
 ```bash
 ./gradlew assembleRelease
 ```
-*Note: R8 minification is enabled and configured with specific ProGuard rules in `app/proguard-rules.pro` to handle transitive dependency annotations.*
+*Note: R8 minification is enabled for release builds and uses the root `proguard-rules.pro`.*
 
 ---
 
@@ -110,8 +107,8 @@ IMPSTR/
 3. In Stealth mode, avoid reacting to the word—even if it seems strange, you might be the imposter!
 
 ### Step 3: Discussion & Voting
-1. Start the 3-minute discussion.
-2. Transition to voting once the group is ready.
+1. Discuss while the elapsed-time counter runs.
+2. The host transitions to voting when the group is ready.
 3. The host selects suspects based on the discussion.
 
 ### Step 4: Final Results
@@ -123,9 +120,9 @@ IMPSTR/
 ## Code Review & Architecture
 
 ### Stealth Mode Logic
-The `GameViewModel` uses a `WordRepository` to fetch a **WordPair**.
+The `GameViewModel` uses `WordRepository` to choose words from the active catalog; Stealth Mode requests a related pair.
 - If `isStealthMode` is true, crewmates get `word1` and imposters get `word2`.
-- Both words come from the same semantic category to maximize bluffing potential.
+- The catalog combines bundled data with cached or downloaded public updates and regional overlays.
 
 ### UI Consistency
 All screens now inherit their dimensions and shapes from `DesignSystem.kt`. This ensures that updating a single token (e.g., `Corners.BottomBar`) propagates across every screen in the app instantly.
@@ -135,7 +132,7 @@ All screens now inherit their dimensions and shapes from `DesignSystem.kt`. This
 ## Common Issues & Troubleshooting
 
 ### R8/ProGuard Errors
-If the release build fails with "Missing classes", ensure `app/proguard-rules.pro` contains the `-dontwarn` rules for `com.google.errorprone.annotations`.
+If the release build fails with "Missing classes", check the root `proguard-rules.pro` for the applicable `-dontwarn` rules.
 
 ### Font Crashes
 Legacy `Inter` or `Roboto` font files in older versions caused issues. The app now uses **Poppins** as the primary typeface for stability across all Android versions.
