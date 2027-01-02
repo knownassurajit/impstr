@@ -3,8 +3,8 @@
 ## IMPSTR
 
 Offline-first Android social deduction game.  
-Stack: Kotlin 2.0.21 · Compose · MD3 · Hilt · MVVM/UDF  
-Pkg: `com.knownassurajit.impstr_game.app` · MinSDK 31 · TargetSDK 36
+Stack: Kotlin 2.3.21 · Compose · MD3 · Hilt · MVVM/UDF
+Application ID: `com.knownassurajit.impstr_game.app` · Kotlin namespace: `com.knownassurajit.app.game.impstr` · MinSDK 31 · TargetSDK 36
 
 ---
 
@@ -31,16 +31,13 @@ Pkg: `com.knownassurajit.impstr_game.app` · MinSDK 31 · TargetSDK 36
 
 # Quality
 ./gradlew lintDebug
-./gradlew detekt
-./gradlew ktlintCheck
 
 # Tests
 ./gradlew testDebugUnitTest
 ./gradlew connectedDebugAndroidTest
-
-# Coverage
-./gradlew koverHtmlReport
 ```
+
+CI runs `testDebugUnitTest` and `lintDebug`; connected tests require a device or emulator. Detekt, ktlint, and coverage tasks are not configured in this build.
 
 ---
 
@@ -157,13 +154,9 @@ Annotations:
 
 ## Persistence
 
-- `EncryptedSharedPreferences`
-- AES256-GCM only
-- Never store secrets in plaintext
-- Persist:
-  - settings
-  - session-safe state
-  - user prefs
+- `EncryptedSharedPreferences` stores lobby settings (player names/count, category, and game mode), using AES256-SIV keys and AES256-GCM values.
+- `SavedStateHandle` retains the active `GameState` for state restoration.
+- Personalization preferences and the word-catalog cache are stored locally.
 
 ---
 
@@ -228,30 +221,23 @@ Target:
 ## Lint / Static Analysis
 
 Required:
-- ktlint
-- detekt
 - Android Lint
 
-CI must fail on:
-- lint errors
-- test failures
-- formatting violations
+CI runs Android Lint and unit tests. Do not assume detekt, ktlint, or coverage tasks are available.
 
 ---
 
 ## Repo Structure
 
 ```text
-app/
- ├─ ui/
- ├─ domain/
- ├─ data/
- ├─ di/
- ├─ testing/
- └─ util/
-
-docs/
-scripts/
+build.gradle.kts                 # Root Android application module
+src/main/java/com/knownassurajit/app/game/impstr/
+ ├─ data/                        # Word catalog, personalization, and storage
+ ├─ domain/usecase/
+ └─ ui/                          # Compose screens, ViewModels, and theme
+src/test/java/com/knownassurajit/app/game/impstr/
+src/androidTest/java/com/knownassurajit/app/game/impstr/
+Resources/
 .github/
 ```
 
@@ -318,13 +304,9 @@ Track empty dirs using:
 Pipeline stages:
 
 ```text
-lint
-→ unit-test
-→ ui-test
-→ coverage
-→ assemble
-→ sign
-→ release
+develop: unit tests + Android Lint + debug build → GitHub pre-release
+PRs: unit tests + Android Lint
+master: unit tests + release lint + signed APK/AAB → GitHub release → optional Play upload
 ```
 
 Required:

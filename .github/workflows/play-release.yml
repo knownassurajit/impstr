@@ -124,7 +124,7 @@ jobs:
           echo "renamed_apk=impstr-release-v${VERSION}.apk" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@c95fe1489396fe8a9eb87c0abf8aa5b2ef267fda
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
         with:
           tag_name: v${{ steps.version.outputs.versionName }}-manual.${{ github.run_number }}
           name: "impstr v${{ steps.version.outputs.versionName }}"
@@ -162,7 +162,7 @@ jobs:
 
       - name: Publish to Google Play (internal track)
         if: steps.play.outputs.enabled == 'true'
-        uses: r0adkll/upload-google-play@744d577ff543375f35f60408e13fb32c7caa90ce
+        uses: r0adkll/upload-google-play@a13fb0ea2a7709e4834ad769971ef3df3479ca41
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_CONSOLE_JSON }}
           packageName: com.knownassurajit.impstr_game.app

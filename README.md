@@ -14,8 +14,8 @@
 
 [![Material Design 3](https://img.shields.io/badge/Material%20Design-3-blue)](https://m3.material.io/)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack-Compose-brightgreen)](https://developer.android.com/jetpack/compose)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-purple)](https://kotlinlang.org/)
-[![Version](https://img.shields.io/badge/Version-1.1.0-blue)](#)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.3.21-purple)](https://kotlinlang.org/)
+[![Version](https://img.shields.io/badge/Version-1.1.0.x-blue)](#)
 [![Stealth Mode](https://img.shields.io/badge/Gameplay-Stealth%20Update-red)](#)
 
 </div>
@@ -50,13 +50,14 @@ Through a beautifully crafted Material Design 3 interface, 3 to 10 players share
 
 | Feature | Description |
 | :--- | :--- |
-| 🎭 **Stealth Mode (New)** | Imposters receive a decoy word instead of an explicit "IMPOSTER" label, creating deeper bluffing opportunities. |
+| 🎭 **Stealth Mode** | Imposters receive a decoy word instead of an explicit "IMPOSTER" label, creating deeper bluffing opportunities. |
 | 🎮 **Pass-and-Play** | Play together in the same room using just one device. Supports 3–10 players. |
-| 🔒 **Fully Offline** | No internet required. Play anywhere without ads or tracking. |
+| 🔒 **Offline-first** | Bundled and cached catalogs support offline play; the app can download public word-catalog updates when connected. No ads or analytics. |
+| 🌍 **Regional categories** | Optionally use approximate location, or the device locale, to suggest regional word categories. |
 | 🎨 **Material Design 3 Engine** | Powered by Jetpack Compose with fluid spring physics and dynamic theming. |
-| 📂 **Rich Word Library** | 24+ word categories randomly generated for high replayability. |
+| 📂 **Rich Word Library** | Bundled word categories are supplemented by validated catalog updates when available. |
 | 🛠️ **Unified Design System** | Centralized tokens for consistent spacing, animations, and corner radii. |
-| 🛡️ **Encrypted State** | Data is securely persisted via Android's `EncryptedSharedPreferences`. |
+| 🛡️ **Encrypted lobby settings** | Lobby preferences use `EncryptedSharedPreferences`; the active game state uses `SavedStateHandle`. |
 
 ---
 
@@ -67,8 +68,8 @@ Through a beautifully crafted Material Design 3 interface, 3 to 10 players share
 ```mermaid
 graph TD;
     A[Lobby Setup] -->|Start Round| B[Pass-and-Play Role Reveal];
-    B -->|Everyone Knows Role| C[Timed Discussion Phase];
-    C -->|Timer Ends / Skip| D[Host Conducts Voting];
+    B -->|Everyone Knows Role| C[Discussion Phase];
+    C -->|Host advances| D[Host Conducts Voting];
     D --> E[Elimination Results];
     E -->|Win Conditions Met?| F{Check Winner};
     F -- Yes --> G[Final Results Screen];
@@ -87,7 +88,7 @@ graph TD;
 - In **Stealth Mode**, you see either the *Secret Word* (Crewmate) or a *Decoy Word* (IMPSTR). 
 
 **3. Discussion Phase**
-- A tense 3-minute timer begins. Talk to figure out who doesn't know the word.
+- An elapsed-time counter runs while the group discusses; the host advances to voting when ready.
 - *Tip: If you're the IMPSTR, use your decoy word to find common context with the crewmates!*
 
 **4. Voting & Results Phase**
@@ -116,7 +117,7 @@ IMPSTR leverages a robust **Model-View-ViewModel (MVVM)** pattern with **Unidire
 
 - **UI Layer**: Passive Jetpack Compose screens observer the `GameState`.
 - **ViewModel Layer**: Houses the central `MutableStateFlow<GameState>`. Manages the game machine, timers, and voting logic.
-- **Data Layer**: Clean repository pattern for encrypted storage and word pair generation (Stealth Mode).
+- **Data Layer**: Encrypted game preferences and a word catalog that combines bundled, cached, and optional remote data; Stealth Mode selects related word pairs.
 
 ---
 
@@ -180,7 +181,7 @@ IMPSTR ships through a **develop → master** pipeline, driven by a single conta
 | **`test`** | Every push to `develop`/`master`, and every pull request | Runs `testDebugUnitTest` + `lintDebug` inside an `eclipse-temurin:17-jdk-jammy` container and uploads the reports as a build artifact. This is the CI signal for **every** PR, including feature branches into `develop`. |
 | **`debug-release`** | Push to `develop` (after `test` passes) | Builds an **unsigned debug APK**, extracts the version from Gradle, generates a changelog since the last tag, and publishes it as a **GitHub pre-release** for internal testing. |
 | **`pr-summary`** | Pull requests targeting `master` | Re-runs lint + unit tests, then posts a detailed **`$GITHUB_STEP_SUMMARY`** and a PR comment with pass/fail status, current version, and a changelog preview of everything since the last stable release — so a `develop → master` PR is reviewable at a glance. |
-| **`stable-release`** | Push to `master` (after `test` passes) | Runs `testReleaseUnitTest` + `lintRelease`, builds `bundleRelease` and `assembleRelease` from the **root** Gradle project, **signs** the AAB and APK, publishes both on a **GitHub Stable Release** (`impstr-release-v<version>.aab` and `.apk`), and uploads the **signed AAB** to the **Google Play internal track**. |
+| **`stable-release`** | Push to `master` (after `test` passes) | Runs `testDebugUnitTest` + `lintRelease`, builds `bundleRelease` and `assembleRelease` from the **root** Gradle project, **signs** the AAB and APK, publishes both on a **GitHub Stable Release** (`impstr-release-v<version>.aab` and `.apk`), and uploads the **signed AAB** to the **Google Play internal track**. |
 
 ### Release artifacts
 
